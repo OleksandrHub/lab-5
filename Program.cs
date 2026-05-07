@@ -187,6 +187,60 @@ public class HealthCoachAlert : IFitnessObserver
     }
 }
 
+public abstract class Beverage
+{
+    public abstract string Description { get; }
+    public abstract double Cost { get; }
+}
+
+public class Espresso : Beverage
+{
+    public override string Description => "Еспресо";
+    public override double Cost => 35.0;
+}
+
+public class Tea : Beverage
+{
+    public override string Description => "Чай";
+    public override double Cost => 25.0;
+}
+
+public abstract class BeverageDecorator : Beverage
+{
+    protected readonly Beverage _beverage;
+
+    protected BeverageDecorator(Beverage beverage) => _beverage = beverage;
+}
+
+public class MilkDecorator : BeverageDecorator
+{
+    public MilkDecorator(Beverage beverage) : base(beverage) { }
+
+    public override string Description => $"{_beverage.Description} + молоко";
+    public override double Cost => _beverage.Cost + 8.0;
+}
+
+public class SugarDecorator : BeverageDecorator
+{
+    public SugarDecorator(Beverage beverage) : base(beverage) { }
+
+    public override string Description => $"{_beverage.Description} + цукор";
+    public override double Cost => _beverage.Cost + 3.0;
+}
+
+public class SyrupDecorator : BeverageDecorator
+{
+    private readonly string _flavor;
+
+    public SyrupDecorator(Beverage beverage, string flavor) : base(beverage)
+    {
+        _flavor = flavor;
+    }
+
+    public override string Description => $"{_beverage.Description} + сироп ({_flavor})";
+    public override double Cost => _beverage.Cost + 12.0;
+}
+
 class Program
 {
     static void Main()
@@ -247,6 +301,22 @@ class Program
 
         Console.WriteLine("\n-- Нова зміна рівня активності --");
         tracker.ActivityLevel = 60.0;
+
+        Console.WriteLine("\n========================================");
+        Console.WriteLine(" ПАТЕРН 4: DECORATOR (Beverage)");
+        Console.WriteLine("========================================");
+
+        Beverage drink1 = new Espresso();
+        Console.WriteLine($"-- {drink1.Description}: {drink1.Cost:F2} грн");
+
+        Beverage drink2 = new MilkDecorator(new Espresso());
+        Console.WriteLine($"-- {drink2.Description}: {drink2.Cost:F2} грн");
+
+        Beverage drink3 = new SugarDecorator(new MilkDecorator(new Espresso()));
+        Console.WriteLine($"-- {drink3.Description}: {drink3.Cost:F2} грн");
+
+        Beverage drink4 = new SyrupDecorator(new SugarDecorator(new Tea()), "карамель");
+        Console.WriteLine($"-- {drink4.Description}: {drink4.Cost:F2} грн");
 
         Console.WriteLine("\n========================================");
         Console.WriteLine(" Виконання завершено.");
