@@ -1,15 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// ============================================================
-// ЛАБОРАТОРНА РОБОТА №4. Варіант 1
-// Патерни: Singleton, Adapter, Observer
-// ============================================================
-
-// ============================================================
-// ПАТЕРН 1: SINGLETON — Менеджер завдань у веб-застосунку
-// ============================================================
-
 public class TaskManager
 {
     private static TaskManager _instance;
@@ -54,17 +45,11 @@ public class TaskManager
     }
 }
 
-// ============================================================
-// ПАТЕРН 2: ADAPTER — Оплата через різні платіжні системи
-// ============================================================
-
-// Єдиний інтерфейс для обробки платежів
 public interface IPaymentProcessor
 {
     void ProcessPayment(double amount, string currency);
 }
 
-// Стороннє API PayPal (несумісний інтерфейс)
 public class PayPalApi
 {
     public void SendPayment(double usdAmount)
@@ -73,7 +58,6 @@ public class PayPalApi
     }
 }
 
-// Стороннє API Stripe (несумісний інтерфейс)
 public class StripeApi
 {
     public void ChargeCard(double amountInCents, string cur)
@@ -82,7 +66,6 @@ public class StripeApi
     }
 }
 
-// Адаптер для PayPal
 public class PayPalAdapter : IPaymentProcessor
 {
     private readonly PayPalApi _payPal = new PayPalApi();
@@ -94,19 +77,16 @@ public class PayPalAdapter : IPaymentProcessor
     }
 }
 
-// Адаптер для Stripe
 public class StripeAdapter : IPaymentProcessor
 {
     private readonly StripeApi _stripe = new StripeApi();
 
     public void ProcessPayment(double amount, string currency)
     {
-        // Stripe приймає суму в центах
         _stripe.ChargeCard(amount * 100, currency);
     }
 }
 
-// Клієнтський код оплати (не знає про конкретні API)
 public class PaymentService
 {
     private IPaymentProcessor _processor;
@@ -121,10 +101,6 @@ public class PaymentService
         _processor.ProcessPayment(amount, currency);
     }
 }
-
-// ============================================================
-// ПАТЕРН 3: OBSERVER — Система підписки на фітнес-дані
-// ============================================================
 
 public interface IFitnessObserver
 {
@@ -176,7 +152,6 @@ public class FitnessTracker
     }
 }
 
-// Конкретні спостерігачі
 public class MobileAppDisplay : IFitnessObserver
 {
     private readonly string _userName;
@@ -211,10 +186,6 @@ public class HealthCoachAlert : IFitnessObserver
         }
     }
 }
-
-// ============================================================
-// ТОЧКА ВХОДУ
-// ============================================================
 
 class Program
 {
